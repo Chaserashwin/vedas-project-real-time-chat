@@ -468,7 +468,7 @@ textarea:focus-visible {
   max-height: min(34dvh, 160px);
   min-height: 48px;
   outline: none;
-  overflow-y: auto;
+  overflow-y: hidden;
   padding: 12px 13px;
   resize: none;
   transition:

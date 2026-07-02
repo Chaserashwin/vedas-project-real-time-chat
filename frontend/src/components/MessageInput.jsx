@@ -53,7 +53,12 @@ const MessageInput = ({ disabled, onSend, onTyping, sending }) => {
     }
 
     textarea.style.height = 'auto';
-    textarea.style.height = `${textarea.scrollHeight}px`;
+
+    const maxHeight = Number.parseFloat(window.getComputedStyle(textarea).maxHeight);
+    const nextHeight = maxHeight ? Math.min(textarea.scrollHeight, maxHeight) : textarea.scrollHeight;
+
+    textarea.style.height = `${nextHeight}px`;
+    textarea.style.overflowY = textarea.scrollHeight > nextHeight ? 'auto' : 'hidden';
   }, [value]);
 
   return (
