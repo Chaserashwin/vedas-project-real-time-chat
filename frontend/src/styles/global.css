@@ -1,0 +1,520 @@
+:root {
+  --bg: #f4f7fb;
+  --surface: #ffffff;
+  --surface-muted: #eef3f7;
+  --border: #d8e0e8;
+  --text: #17202a;
+  --muted: #607080;
+  --primary: #0f766e;
+  --primary-strong: #0b5f59;
+  --accent: #2563eb;
+  --danger: #b42318;
+  --danger-bg: #fff1f0;
+  --warning: #b45309;
+  --success: #16803a;
+  --bubble-other: #eef3f7;
+  --shadow: 0 18px 42px rgba(21, 32, 43, 0.12);
+  color: var(--text);
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-synthesis: none;
+  line-height: 1.5;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  background:
+    linear-gradient(180deg, rgba(15, 118, 110, 0.08), transparent 42%),
+    var(--bg);
+  margin: 0;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled,
+textarea:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+.appShell {
+  display: grid;
+  min-height: 100vh;
+  padding: 24px;
+  place-items: center;
+}
+
+.chatSurface {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  display: grid;
+  grid-template-rows: auto auto auto minmax(0, 1fr) auto auto;
+  height: min(860px, calc(100vh - 48px));
+  max-width: 980px;
+  overflow: hidden;
+  width: min(100%, 980px);
+}
+
+.chatHeader {
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+  padding: 18px 20px;
+}
+
+.chatTitleGroup {
+  align-items: center;
+  display: flex;
+  gap: 12px;
+  min-width: 0;
+}
+
+.chatMark,
+.loginIcon {
+  align-items: center;
+  background: var(--primary);
+  border-radius: 8px;
+  color: white;
+  display: inline-flex;
+  font-weight: 800;
+  justify-content: center;
+}
+
+.chatMark {
+  flex: 0 0 auto;
+  height: 42px;
+  width: 42px;
+}
+
+.chatHeader h1,
+.loginPanel h1 {
+  font-size: 1.25rem;
+  line-height: 1.2;
+  margin: 0;
+}
+
+.chatHeader p,
+.loginPanel p {
+  color: var(--muted);
+  margin: 4px 0 0;
+}
+
+.headerActions {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.connectionStatus,
+.onlineCount {
+  align-items: center;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  display: inline-flex;
+  font-size: 0.875rem;
+  gap: 6px;
+  min-height: 34px;
+  padding: 6px 10px;
+  white-space: nowrap;
+}
+
+.connectionStatus.connected {
+  color: var(--success);
+}
+
+.connectionStatus.connecting {
+  color: var(--warning);
+}
+
+.connectionStatus.offline {
+  color: var(--danger);
+}
+
+.iconButton {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  color: var(--muted);
+  display: inline-flex;
+  height: 36px;
+  justify-content: center;
+  padding: 0;
+  width: 36px;
+}
+
+.iconButton:hover,
+.iconButton:focus-visible {
+  background: var(--surface-muted);
+  color: var(--text);
+  outline: none;
+}
+
+.logoutButton:hover,
+.logoutButton:focus-visible {
+  color: var(--danger);
+}
+
+.errorBanner,
+.reconnectNotice {
+  align-items: center;
+  display: flex;
+  gap: 10px;
+  margin: 12px 16px 0;
+  padding: 10px 12px;
+}
+
+.errorBanner {
+  background: var(--danger-bg);
+  border: 1px solid #ffd2cc;
+  border-radius: 8px;
+  color: var(--danger);
+}
+
+.errorBanner span {
+  flex: 1;
+}
+
+.reconnectNotice {
+  background: #edf8f6;
+  border: 1px solid #bfe7df;
+  border-radius: 8px;
+  color: var(--primary-strong);
+  font-size: 0.925rem;
+}
+
+.messageList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 20px;
+}
+
+.messageRow {
+  display: flex;
+  width: 100%;
+}
+
+.ownMessage {
+  justify-content: flex-end;
+}
+
+.otherMessage {
+  justify-content: flex-start;
+}
+
+.messageBubble {
+  border-radius: 8px;
+  max-width: min(72%, 680px);
+  min-width: 120px;
+  overflow-wrap: anywhere;
+  padding: 10px 12px 8px;
+}
+
+.ownMessage .messageBubble {
+  background: var(--primary);
+  color: white;
+}
+
+.otherMessage .messageBubble {
+  background: var(--bubble-other);
+  color: var(--text);
+}
+
+.messageAuthor {
+  color: var(--accent);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  margin-bottom: 3px;
+}
+
+.messageBubble p {
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+.messageBubble footer {
+  align-items: center;
+  display: flex;
+  font-size: 0.75rem;
+  gap: 8px;
+  justify-content: flex-end;
+  margin-top: 5px;
+  opacity: 0.82;
+}
+
+.receipt {
+  align-items: center;
+  display: inline-flex;
+  gap: 3px;
+}
+
+.receipt.not-sent {
+  color: #ffd2cc;
+}
+
+.receipt.read {
+  color: #c8f6ff;
+}
+
+.typingIndicator {
+  align-items: center;
+  color: var(--muted);
+  display: flex;
+  font-size: 0.875rem;
+  gap: 8px;
+  min-height: 30px;
+  padding: 0 20px;
+}
+
+.typingIndicator.active {
+  padding-bottom: 6px;
+}
+
+.typingDots {
+  display: inline-flex;
+  gap: 3px;
+}
+
+.typingDots i {
+  animation: typingPulse 1s infinite ease-in-out;
+  background: var(--muted);
+  border-radius: 999px;
+  height: 5px;
+  width: 5px;
+}
+
+.typingDots i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.typingDots i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes typingPulse {
+  0%,
+  80%,
+  100% {
+    opacity: 0.35;
+    transform: translateY(0);
+  }
+
+  40% {
+    opacity: 1;
+    transform: translateY(-2px);
+  }
+}
+
+.messageComposer {
+  align-items: end;
+  border-top: 1px solid var(--border);
+  display: grid;
+  gap: 10px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  padding: 14px 16px;
+}
+
+.messageComposer textarea {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  max-height: 130px;
+  min-height: 46px;
+  outline: none;
+  padding: 11px 12px;
+  resize: vertical;
+  width: 100%;
+}
+
+.messageComposer textarea:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+}
+
+.sendButton,
+.primaryButton {
+  align-items: center;
+  background: var(--primary);
+  border: 0;
+  border-radius: 8px;
+  color: white;
+  display: inline-flex;
+  font-weight: 700;
+  gap: 8px;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0 16px;
+}
+
+.sendButton:hover,
+.sendButton:focus-visible,
+.primaryButton:hover,
+.primaryButton:focus-visible {
+  background: var(--primary-strong);
+  outline: none;
+}
+
+.emptyState,
+.loadingState {
+  align-items: center;
+  color: var(--muted);
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 280px;
+  text-align: center;
+}
+
+.emptyState h2 {
+  color: var(--text);
+  font-size: 1.15rem;
+  margin: 12px 0 4px;
+}
+
+.emptyState p {
+  margin: 0;
+}
+
+.spinner {
+  animation: spin 0.8s linear infinite;
+  border: 3px solid var(--border);
+  border-top-color: var(--primary);
+  border-radius: 999px;
+  height: 32px;
+  margin-bottom: 12px;
+  width: 32px;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.loginScreen {
+  align-items: center;
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 24px;
+}
+
+.loginPanel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  max-width: 430px;
+  padding: 28px;
+  width: 100%;
+}
+
+.loginIcon {
+  height: 58px;
+  margin-bottom: 18px;
+  width: 58px;
+}
+
+.loginPanel form {
+  display: grid;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.loginPanel label {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.loginPanel input {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  min-height: 46px;
+  outline: none;
+  padding: 0 12px;
+}
+
+.loginPanel input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+}
+
+.loginError {
+  background: var(--danger-bg);
+  border: 1px solid #ffd2cc;
+  border-radius: 8px;
+  color: var(--danger);
+  margin-top: 16px;
+  padding: 10px 12px;
+  text-align: left;
+  width: 100%;
+}
+
+@media (max-width: 720px) {
+  .appShell {
+    padding: 0;
+  }
+
+  .chatSurface {
+    border: 0;
+    border-radius: 0;
+    height: 100vh;
+    width: 100%;
+  }
+
+  .chatHeader {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 14px;
+  }
+
+  .headerActions {
+    justify-content: flex-start;
+    width: 100%;
+  }
+
+  .messageList {
+    padding: 14px;
+  }
+
+  .messageBubble {
+    max-width: 88%;
+  }
+
+  .messageComposer {
+    grid-template-columns: 1fr;
+    padding: 12px;
+  }
+
+  .sendButton {
+    width: 100%;
+  }
+}
+

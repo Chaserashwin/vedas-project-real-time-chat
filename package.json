@@ -1,0 +1,17 @@
+{
+  "name": "vedas-realtime-chat",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Full stack realtime chat application with Express, Socket.io, MongoDB, React, and Vite.",
+  "scripts": {
+    "install:all": "npm install --prefix backend && npm install --prefix frontend",
+    "dev:backend": "npm run dev --prefix backend",
+    "dev:frontend": "npm run dev --prefix frontend",
+    "build:frontend": "npm run build --prefix frontend",
+    "start:backend": "npm start --prefix backend"
+  },
+  "engines": {
+    "node": ">=18.18.0"
+  }
+}
+
