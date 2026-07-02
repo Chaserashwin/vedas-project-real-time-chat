@@ -9,7 +9,7 @@ const ErrorBanner = ({ message, onDismiss }) => {
     <div className="errorBanner" role="alert">
       <AlertCircle size={18} aria-hidden="true" />
       <span>{message}</span>
-      <button className="iconButton" type="button" title="Dismiss error" onClick={onDismiss}>
+      <button aria-label="Dismiss error" className="iconButton" type="button" title="Dismiss error" onClick={onDismiss}>
         <X size={18} aria-hidden="true" />
       </button>
     </div>
@@ -17,4 +17,3 @@ const ErrorBanner = ({ message, onDismiss }) => {
 };
 
 export default ErrorBanner;
-

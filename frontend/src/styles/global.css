@@ -1,19 +1,26 @@
 :root {
-  --bg: #f4f7fb;
+  --bg: #eef3f8;
+  --bg-wash: #f7fafc;
   --surface: #ffffff;
-  --surface-muted: #eef3f7;
-  --border: #d8e0e8;
+  --surface-muted: #f2f6f9;
+  --surface-raised: #fbfdff;
+  --border: #d9e2ea;
+  --border-strong: #c5d2dd;
   --text: #17202a;
-  --muted: #607080;
+  --muted: #637486;
+  --muted-strong: #425466;
   --primary: #0f766e;
-  --primary-strong: #0b5f59;
+  --primary-strong: #0a5f59;
+  --primary-soft: #e7f5f3;
   --accent: #2563eb;
   --danger: #b42318;
   --danger-bg: #fff1f0;
-  --warning: #b45309;
-  --success: #16803a;
+  --warning: #a15c07;
+  --success: #137a36;
   --bubble-other: #eef3f7;
-  --shadow: 0 18px 42px rgba(21, 32, 43, 0.12);
+  --control-bg: #f6f9fb;
+  --shadow: 0 22px 55px rgba(20, 35, 52, 0.13);
+  --shadow-soft: 0 10px 26px rgba(20, 35, 52, 0.08);
   color: var(--text);
   font-family:
     Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -29,14 +36,18 @@
 html,
 body,
 #root {
+  height: 100%;
   min-height: 100%;
+  overflow: hidden;
 }
 
 body {
   background:
+    radial-gradient(circle at top left, rgba(37, 99, 235, 0.08), transparent 34rem),
     linear-gradient(180deg, rgba(15, 118, 110, 0.08), transparent 42%),
     var(--bg);
   margin: 0;
+  min-width: 320px;
 }
 
 button,
@@ -52,14 +63,24 @@ button {
 button:disabled,
 textarea:disabled {
   cursor: not-allowed;
-  opacity: 0.65;
+  opacity: 0.62;
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid rgba(37, 99, 235, 0.2);
+  outline-offset: 2px;
 }
 
 .appShell {
-  display: grid;
-  min-height: 100vh;
-  padding: 24px;
-  place-items: center;
+  align-items: center;
+  display: flex;
+  height: 100vh;
+  height: 100dvh;
+  justify-content: center;
+  overflow: hidden;
+  padding: clamp(12px, 2.2vw, 28px);
 }
 
 .chatSurface {
@@ -67,34 +88,54 @@ textarea:disabled {
   border: 1px solid var(--border);
   border-radius: 8px;
   box-shadow: var(--shadow);
-  display: grid;
-  grid-template-rows: auto auto auto minmax(0, 1fr) auto auto;
-  height: min(860px, calc(100vh - 48px));
-  max-width: 980px;
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - clamp(24px, 4.4vw, 56px));
+  height: calc(100dvh - clamp(24px, 4.4vw, 56px));
+  max-height: 920px;
+  max-width: 1180px;
+  min-height: 0;
   overflow: hidden;
-  width: min(100%, 980px);
+  width: min(100%, 1180px);
 }
 
 .chatHeader {
   align-items: center;
+  background: rgba(255, 255, 255, 0.96);
   border-bottom: 1px solid var(--border);
   display: flex;
+  flex: 0 0 auto;
   gap: 16px;
   justify-content: space-between;
-  padding: 18px 20px;
+  min-height: 76px;
+  padding: 16px clamp(16px, 2vw, 24px);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+@supports (backdrop-filter: blur(16px)) {
+  .chatHeader {
+    backdrop-filter: blur(16px);
+  }
 }
 
 .chatTitleGroup {
   align-items: center;
   display: flex;
+  flex: 1 1 auto;
   gap: 12px;
+  min-width: 0;
+}
+
+.chatTitleText {
   min-width: 0;
 }
 
 .chatMark,
 .loginIcon {
   align-items: center;
-  background: var(--primary);
+  background: linear-gradient(135deg, var(--primary), #0a6a84);
   border-radius: 8px;
   color: white;
   display: inline-flex;
@@ -103,14 +144,16 @@ textarea:disabled {
 }
 
 .chatMark {
+  box-shadow: 0 8px 18px rgba(15, 118, 110, 0.22);
   flex: 0 0 auto;
-  height: 42px;
-  width: 42px;
+  font-size: 1rem;
+  height: 46px;
+  width: 46px;
 }
 
 .chatHeader h1,
 .loginPanel h1 {
-  font-size: 1.25rem;
+  font-size: clamp(1.05rem, 1.4vw, 1.25rem);
   line-height: 1.2;
   margin: 0;
 }
@@ -121,25 +164,39 @@ textarea:disabled {
   margin: 4px 0 0;
 }
 
+.chatHeader p {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .headerActions {
   align-items: center;
   display: flex;
+  flex: 0 1 auto;
   flex-wrap: wrap;
   gap: 8px;
   justify-content: flex-end;
+  min-width: 0;
 }
 
 .connectionStatus,
 .onlineCount {
   align-items: center;
+  background: var(--surface-raised);
   border: 1px solid var(--border);
   border-radius: 999px;
   display: inline-flex;
-  font-size: 0.875rem;
-  gap: 6px;
-  min-height: 34px;
-  padding: 6px 10px;
+  font-size: 0.925rem;
+  gap: 8px;
+  min-height: 38px;
+  padding: 7px 12px;
   white-space: nowrap;
+}
+
+.connectionStatus svg,
+.onlineCount svg {
+  flex: 0 0 auto;
 }
 
 .connectionStatus.connected {
@@ -156,22 +213,35 @@ textarea:disabled {
 
 .iconButton {
   align-items: center;
-  background: transparent;
-  border: 0;
+  background: var(--control-bg);
+  border: 1px solid transparent;
   border-radius: 8px;
-  color: var(--muted);
+  color: var(--muted-strong);
   display: inline-flex;
-  height: 36px;
+  flex: 0 0 auto;
+  height: 40px;
   justify-content: center;
   padding: 0;
-  width: 36px;
+  transition:
+    background 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease,
+    transform 160ms ease;
+  width: 40px;
 }
 
 .iconButton:hover,
 .iconButton:focus-visible {
   background: var(--surface-muted);
+  border-color: var(--border);
   color: var(--text);
   outline: none;
+}
+
+.iconButton:active,
+.sendButton:active,
+.primaryButton:active {
+  transform: translateY(1px);
 }
 
 .logoutButton:hover,
@@ -179,41 +249,73 @@ textarea:disabled {
   color: var(--danger);
 }
 
+.chatNotices {
+  display: grid;
+  flex: 0 0 auto;
+  gap: 8px;
+  padding: 12px clamp(14px, 2vw, 20px) 0;
+}
+
+.chatNotices:empty {
+  display: none;
+}
+
 .errorBanner,
 .reconnectNotice {
   align-items: center;
+  border-radius: 8px;
   display: flex;
   gap: 10px;
-  margin: 12px 16px 0;
+  margin: 0;
   padding: 10px 12px;
 }
 
 .errorBanner {
   background: var(--danger-bg);
   border: 1px solid #ffd2cc;
-  border-radius: 8px;
   color: var(--danger);
 }
 
 .errorBanner span {
   flex: 1;
+  min-width: 0;
 }
 
 .reconnectNotice {
-  background: #edf8f6;
+  background: var(--primary-soft);
   border: 1px solid #bfe7df;
-  border-radius: 8px;
   color: var(--primary-strong);
   font-size: 0.925rem;
 }
 
 .messageList {
   display: flex;
+  flex: 1 1 auto;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
   min-height: 0;
+  overflow-x: hidden;
   overflow-y: auto;
-  padding: 20px;
+  overscroll-behavior: contain;
+  padding: clamp(16px, 2.2vw, 28px);
+  scroll-behavior: smooth;
+  scrollbar-color: rgba(99, 116, 134, 0.55) transparent;
+  scrollbar-gutter: stable;
+}
+
+.messageList::-webkit-scrollbar {
+  width: 10px;
+}
+
+.messageList::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.messageList::-webkit-scrollbar-thumb {
+  background: rgba(99, 116, 134, 0.42);
+  border: 3px solid transparent;
+  border-radius: 999px;
+  background-clip: content-box;
 }
 
 .messageRow {
@@ -231,8 +333,9 @@ textarea:disabled {
 
 .messageBubble {
   border-radius: 8px;
-  max-width: min(72%, 680px);
-  min-width: 120px;
+  box-shadow: var(--shadow-soft);
+  max-width: min(68%, 680px);
+  min-width: 118px;
   overflow-wrap: anywhere;
   padding: 10px 12px 8px;
 }
@@ -244,17 +347,21 @@ textarea:disabled {
 
 .otherMessage .messageBubble {
   background: var(--bubble-other);
+  border: 1px solid rgba(197, 210, 221, 0.55);
   color: var(--text);
+  box-shadow: none;
 }
 
 .messageAuthor {
   color: var(--accent);
   font-size: 0.8125rem;
   font-weight: 700;
-  margin-bottom: 3px;
+  margin-bottom: 4px;
 }
 
 .messageBubble p {
+  font-size: clamp(0.95rem, 1vw, 1rem);
+  line-height: 1.45;
   margin: 0;
   white-space: pre-wrap;
 }
@@ -265,7 +372,8 @@ textarea:disabled {
   font-size: 0.75rem;
   gap: 8px;
   justify-content: flex-end;
-  margin-top: 5px;
+  line-height: 1.2;
+  margin-top: 6px;
   opacity: 0.82;
 }
 
@@ -273,6 +381,7 @@ textarea:disabled {
   align-items: center;
   display: inline-flex;
   gap: 3px;
+  white-space: nowrap;
 }
 
 .receipt.not-sent {
@@ -287,10 +396,11 @@ textarea:disabled {
   align-items: center;
   color: var(--muted);
   display: flex;
+  flex: 0 0 30px;
   font-size: 0.875rem;
   gap: 8px;
   min-height: 30px;
-  padding: 0 20px;
+  padding: 0 clamp(16px, 2.2vw, 28px);
 }
 
 .typingIndicator.active {
@@ -334,25 +444,46 @@ textarea:disabled {
 
 .messageComposer {
   align-items: end;
+  background: rgba(255, 255, 255, 0.98);
   border-top: 1px solid var(--border);
   display: grid;
+  flex: 0 0 auto;
   gap: 10px;
   grid-template-columns: minmax(0, 1fr) auto;
-  padding: 14px 16px;
+  padding:
+    12px max(clamp(14px, 2vw, 20px), env(safe-area-inset-right))
+    calc(12px + env(safe-area-inset-bottom))
+    max(clamp(14px, 2vw, 20px), env(safe-area-inset-left));
+  position: sticky;
+  bottom: 0;
+  z-index: 10;
 }
 
 .messageComposer textarea {
+  background: var(--surface-raised);
   border: 1px solid var(--border);
   border-radius: 8px;
-  max-height: 130px;
-  min-height: 46px;
+  color: var(--text);
+  line-height: 1.45;
+  max-height: min(34dvh, 160px);
+  min-height: 48px;
   outline: none;
-  padding: 11px 12px;
-  resize: vertical;
+  overflow-y: auto;
+  padding: 12px 13px;
+  resize: none;
+  transition:
+    background 160ms ease,
+    border-color 160ms ease,
+    box-shadow 160ms ease;
   width: 100%;
 }
 
+.messageComposer textarea::placeholder {
+  color: #8795a4;
+}
+
 .messageComposer textarea:focus {
+  background: white;
   border-color: var(--primary);
   box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
 }
@@ -368,8 +499,13 @@ textarea:disabled {
   font-weight: 700;
   gap: 8px;
   justify-content: center;
-  min-height: 46px;
+  min-height: 48px;
+  min-width: 48px;
   padding: 0 16px;
+  transition:
+    background 160ms ease,
+    box-shadow 160ms ease,
+    transform 160ms ease;
 }
 
 .sendButton:hover,
@@ -377,7 +513,14 @@ textarea:disabled {
 .primaryButton:hover,
 .primaryButton:focus-visible {
   background: var(--primary-strong);
+  box-shadow: 0 8px 18px rgba(15, 118, 110, 0.2);
   outline: none;
+}
+
+.sendButton:disabled,
+.primaryButton:disabled {
+  background: #9fb8b5;
+  box-shadow: none;
 }
 
 .emptyState,
@@ -388,13 +531,14 @@ textarea:disabled {
   flex: 1;
   flex-direction: column;
   justify-content: center;
-  min-height: 280px;
+  min-height: 100%;
+  padding: 24px;
   text-align: center;
 }
 
 .emptyState h2 {
   color: var(--text);
-  font-size: 1.15rem;
+  font-size: 1.1rem;
   margin: 12px 0 4px;
 }
 
@@ -405,8 +549,8 @@ textarea:disabled {
 .spinner {
   animation: spin 0.8s linear infinite;
   border: 3px solid var(--border);
-  border-top-color: var(--primary);
   border-radius: 999px;
+  border-top-color: var(--primary);
   height: 32px;
   margin-bottom: 12px;
   width: 32px;
@@ -421,9 +565,12 @@ textarea:disabled {
 .loginScreen {
   align-items: center;
   display: flex;
+  height: 100vh;
+  height: 100dvh;
   justify-content: center;
-  min-height: 100vh;
-  padding: 24px;
+  overflow: auto;
+  padding: max(18px, env(safe-area-inset-top)) max(18px, env(safe-area-inset-right))
+    max(18px, env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left));
 }
 
 .loginPanel {
@@ -432,7 +579,7 @@ textarea:disabled {
   border-radius: 8px;
   box-shadow: var(--shadow);
   max-width: 430px;
-  padding: 28px;
+  padding: clamp(22px, 4vw, 30px);
   width: 100%;
 }
 
@@ -456,7 +603,7 @@ textarea:disabled {
 .loginPanel input {
   border: 1px solid var(--border);
   border-radius: 8px;
-  min-height: 46px;
+  min-height: 48px;
   outline: none;
   padding: 0 12px;
 }
@@ -477,6 +624,23 @@ textarea:disabled {
   width: 100%;
 }
 
+@media (min-width: 1440px) {
+  .chatSurface {
+    max-width: 1240px;
+    width: min(100%, 1240px);
+  }
+}
+
+@media (max-width: 900px) {
+  .chatSurface {
+    max-height: none;
+  }
+
+  .messageBubble {
+    max-width: min(78%, 620px);
+  }
+}
+
 @media (max-width: 720px) {
   .appShell {
     padding: 0;
@@ -485,14 +649,23 @@ textarea:disabled {
   .chatSurface {
     border: 0;
     border-radius: 0;
+    box-shadow: none;
     height: 100vh;
+    height: 100dvh;
     width: 100%;
   }
 
   .chatHeader {
     align-items: flex-start;
-    flex-direction: column;
-    padding: 14px;
+    flex-wrap: wrap;
+    gap: 12px;
+    min-height: auto;
+    padding: 12px 14px;
+  }
+
+  .chatMark {
+    height: 40px;
+    width: 40px;
   }
 
   .headerActions {
@@ -500,21 +673,74 @@ textarea:disabled {
     width: 100%;
   }
 
+  .connectionStatus {
+    flex: 1 1 auto;
+    justify-content: center;
+    min-width: 0;
+  }
+
   .messageList {
     padding: 14px;
+    scrollbar-gutter: auto;
   }
 
   .messageBubble {
-    max-width: 88%;
+    max-width: 86%;
+  }
+
+  .typingIndicator {
+    padding: 0 14px;
   }
 
   .messageComposer {
-    grid-template-columns: 1fr;
-    padding: 12px;
-  }
-
-  .sendButton {
-    width: 100%;
+    padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
   }
 }
 
+@media (max-width: 480px) {
+  .chatHeader h1 {
+    font-size: 1rem;
+  }
+
+  .chatHeader p,
+  .connectionStatus,
+  .onlineCount {
+    font-size: 0.875rem;
+  }
+
+  .messageBubble {
+    max-width: 92%;
+  }
+
+  .sendButton {
+    padding: 0 13px;
+  }
+}
+
+@media (max-width: 380px) {
+  .chatHeader {
+    gap: 10px;
+  }
+
+  .connectionStatus {
+    justify-content: flex-start;
+  }
+
+  .messageComposer {
+    grid-template-columns: minmax(0, 1fr) 48px;
+  }
+
+  .sendButton {
+    padding: 0;
+  }
+
+  .sendButton span {
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    height: 1px;
+    overflow: hidden;
+    position: absolute;
+    white-space: nowrap;
+    width: 1px;
+  }
+}

@@ -30,8 +30,10 @@ const ChatPage = () => {
     <main className="appShell">
       <section className="chatSurface" aria-label="Realtime chat">
         <ChatHeader />
-        <ErrorBanner message={error} onDismiss={clearError} />
-        <ReconnectNotice message={reconnectNotice} />
+        <div className="chatNotices" aria-live="polite">
+          <ErrorBanner message={error} onDismiss={clearError} />
+          <ReconnectNotice message={reconnectNotice} />
+        </div>
         <MessageList loading={loading} messages={messages} statuses={messageStatuses} username={username} />
         <TypingIndicator users={typingUsers} />
         <MessageInput disabled={false} onSend={sendMessage} onTyping={setTypingState} sending={sending} />
@@ -41,4 +43,3 @@ const ChatPage = () => {
 };
 
 export default ChatPage;
-

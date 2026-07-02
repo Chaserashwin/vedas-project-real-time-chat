@@ -15,7 +15,7 @@ const MessageList = ({ loading, messages, statuses, username }) => {
   }
 
   return (
-    <section className="messageList" aria-label="Chat messages">
+    <section className="messageList" aria-label="Chat messages" aria-live="polite" aria-relevant="additions" role="log">
       {messages.length === 0 ? (
         <EmptyState />
       ) : (
@@ -29,4 +29,3 @@ const MessageList = ({ loading, messages, statuses, username }) => {
 };
 
 export default MessageList;
-

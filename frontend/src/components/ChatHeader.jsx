@@ -11,7 +11,7 @@ const ChatHeader = () => {
         <div className="chatMark" aria-hidden="true">
           RC
         </div>
-        <div>
+        <div className="chatTitleText">
           <h1>Realtime Chat</h1>
           <p>{username}</p>
         </div>
@@ -19,11 +19,15 @@ const ChatHeader = () => {
 
       <div className="headerActions">
         <ConnectionStatus status={connectionStatus} />
-        <span className="onlineCount" title={`${onlineUsers.length} user${onlineUsers.length === 1 ? '' : 's'} online`}>
+        <span
+          aria-label={`${onlineUsers.length} user${onlineUsers.length === 1 ? '' : 's'} online`}
+          className="onlineCount"
+          title={`${onlineUsers.length} user${onlineUsers.length === 1 ? '' : 's'} online`}
+        >
           <UsersRound size={16} aria-hidden="true" />
           {onlineUsers.length}
         </span>
-        <button className="iconButton logoutButton" type="button" title="Log out" onClick={logout}>
+        <button aria-label="Log out" className="iconButton logoutButton" type="button" title="Log out" onClick={logout}>
           <LogOut size={19} aria-hidden="true" />
         </button>
       </div>
@@ -32,4 +36,3 @@ const ChatHeader = () => {
 };
 
 export default ChatHeader;
-
